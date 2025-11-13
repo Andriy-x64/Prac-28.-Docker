@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<title>Реєстрація користувача</title>
+<style>
+    /* Базова стилізація та мобільна версія (до 768px) */
+    * {
+	box-sizing: border-box;
+    }
+
+    body {
+		font-family: sans-serif;
+		background: #f5f5f5;
+		color: #333;
+    }
+
+    .container {
+		max-width: 500px;
+		margin: 0 auto;
+		padding: 20px;
+		background: #fff;
+		border-radius: 4px;
+		box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+		margin-top: 0;
+		text-align: center;
+		font-size: 24px;
+    }
+
+    .form {
+		display: grid;		/*створює сітку.*/
+		grid-template-columns: 1fr;		/*одна колонка, яка розтягується на всю ширину.*/
+		gap: 16px;		/*відстань між елементами в сітці (зверху, знизу)*/
+    }
+
+    .form-group {
+		display: flex;
+		flex-direction: column;	/*розміщує дочірні елементи вертикально*/
+    }
+
+    .form-group label {		/*Заголовки*/
+		margin: 6px;
+		font-weight: bold;
+    }
+
+    .form-group input {		/*поля вводу / введений текст */
+		padding: 8px;
+		font-size: 14px;
+		border: 1px solid #ccc;
+		border-radius: 3px;
+    }
+
+    .button-group {
+		display: flex;
+		flex-direction: column;		/*кнопки розміщуються вертикально.*/
+		gap: 10px;	 /*відступ між кнопками.*/
+    }
+
+    .button-group button { 	/*стилі кнопок*/
+		padding: 10px;
+		font-size: 16px;
+		border: none;
+		border-radius: 3px;
+		cursor: pointer;
+    }
+
+    .button-group button[type="submit"] {
+		background: #28a745;
+		color: white;
+    }
+
+    .button-group button[type="reset"] {
+		background: #dc3545;
+		color: white;
+    }
+
+    /* Середні екрани (768px – 992px): один стовпець, мітки зліва */
+    @media (min-width: 768px) and (max-width: 992px) {
+	.form {
+        grid-template-columns: 1fr;		/*означає, що у формі є одна колонка, яка займає всю ширину (1fr = 1 частина)*/
+	}
+
+	.form-group {
+        flex-direction: row;	/*складує гнучкі елементи по горизонталі (зліва направо):*/
+        align-items: center;	/*вирівнює підпис і поле по вертикалі по центру*/
+	}
+
+	.form-group label {
+        width: 140px;
+        margin-bottom: 0; /*прибирає нижній відступ*/
+	}
+
+	.form-group input {
+        flex: 1;	/*оле введення розтягується на всю решту доступного простору в рядку*/
+	}
+
+	.button-group {
+        flex-direction: row;	/*Горизонтальне розміщення*/
+        justify-content: center;
+	}
+    }
+
+    /* Широкі екрани (>992px): два стовпці, мітки зліва */
+    @media (min-width: 992px) {
+	.container {
+        max-width: 800px;
+	}
+
+	.form {
+        grid-template-columns: 1fr 1fr;		/*Дві колонки однакової ширини*/
+	}
+
+	.form-group {
+        flex-direction: row;
+        align-items: center;
+	}
+
+	.form-group label {
+        width: 120px;
+        margin-bottom: 0;
+	}
+
+	.form-group input {
+        flex: 1;
+	}
+
+      /* Кнопки на всю ширину форми */
+	.button-group {
+        grid-column: 1 / -1;	/*кнопки займають обидві колонки*/
+        flex-direction: row;
+        justify-content: center;
+	}
+    }
+	</style>
+</head>
+<body>
+<div class="container">
+    <h1>Реєстрація користувача</h1>
+    <form class="form">
+	<div class="form-group">
+        <label for="surname">Прізвище</label>
+        <input type="text" id="surname" name="surname" required />
+	</div>
+	<div class="form-group">
+        <label for="firstname">Ім'я</label>
+        <input type="text" id="firstname" name="firstname" required />
+	</div>
+	<div class="form-group">
+        <label for="email">Електронна пошта</label>
+        <input type="email" id="email" name="email" required />
+	</div>
+	<div class="form-group">
+        <label for="phone">Телефон</label>
+        <input type="tel" id="phone" name="phone" required  placeholder="телефон"/>
+	</div>
+	<div class="form-group">
+        <label for="password">Пароль</label>
+        <input type="password" id="password" name="password" required />
+	</div>
+	<div class="form-group">
+        <label for="confirm-password">Підтвердження</label>
+        <input type="password" id="confirm-password" name="confirm-password" required />
+	</div>
+	<div class="button-group">
+        <button type="submit">Зареєструватися</button>
+        <button type="reset">Очистити</button>
+	</div>
+    </form>
+</div>
+</body>
+</html>
